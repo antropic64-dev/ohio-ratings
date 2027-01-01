@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Оставьте отзыв</title>
+<meta name="claude:search" content="Форма отзывов в стиле авиаписьма: посетитель ставит оценку звёздами, пишет имя и текст. Отзывы появляются списком под формой и хранятся в браузере.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Golos+Text:wght@400;600&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#d9e8c4;--paper:#fffdf6;--ink:#27331c;--mute:#5a6849;--red:#93c572;--blue:#55752f;--star:#e89b00;--line:#cdd8bc;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#151c10;--paper:#232d1b;--ink:#f0f5e8;--mute:#b0bea0;--red:#7fae60;--blue:#b7d68f;--star:#ffc443;--line:#445337;--on:#151c10}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#151c10;--paper:#232d1b;--ink:#f0f5e8;--mute:#b0bea0;--red:#7fae60;--blue:#b7d68f;--star:#ffc443;--line:#445337;--on:#151c10}
+*{box-sizing:border-box}
+body::before{content:"";position:fixed;top:env(safe-area-inset-top,0px);right:-1rem;width:min(38vw,14rem);aspect-ratio:1;z-index:-1;pointer-events:none;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='%2355752f'%3E%3Cpath id='l' d='M100 110C75 80 78 35 100 8C122 35 125 80 100 110Z'/%3E%3Cuse href='%23l' transform='rotate(68 100 110)'/%3E%3Cuse href='%23l' transform='rotate(-68 100 110)'/%3E%3Cuse href='%23l' transform='translate(30 33) rotate(132 100 110) scale(.7)'/%3E%3Cuse href='%23l' transform='translate(30 33) rotate(-132 100 110) scale(.7)'/%3E%3C/g%3E%3Ccircle cx='100' cy='150' r='30' fill='%237a4a25'/%3E%3Cellipse cx='100' cy='140' rx='18' ry='14' fill='%23e3c9a0'/%3E%3C/svg%3E") center/contain no-repeat}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:55vh;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 260' preserveAspectRatio='xMidYMax slice'%3E%3Cpath fill='%2355752f' opacity='.22' d='M0 220L130 40 215 150 270 85 400 230V260H0Z'/%3E%3Cpath fill='%23fff' opacity='.55' d='M130 40L104 76 120 70 132 82 143 68 155 73Z'/%3E%3Cpath fill='%2355752f' opacity='.25' d='M0 225Q100 200 200 222T400 215V260H0Z'/%3E%3Cpath fill='%23486827' opacity='.65' d='M18 245l14-48 14 48zM42 250l11-36 11 36zM70 246l9-28 9 28zM315 245l10-34 10 34zM340 250l16-58 16 58zM372 246l11-40 11 40z'/%3E%3C/svg%3E") bottom/cover no-repeat}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:2.5rem 1rem}
+h1{font:700 3.4rem/1 Caveat,cursive;margin:0 0 1.5rem;text-align:center}
+h2{font:700 2rem Caveat,cursive;margin:2.5rem 0 .75rem}
+form{border:10px solid transparent;border-radius:6px;padding:1.25rem;background:linear-gradient(var(--paper),var(--paper)) padding-box,repeating-linear-gradient(135deg,var(--red) 0 14px,var(--paper) 14px 22px,var(--blue) 22px 36px,var(--paper) 36px 44px) border-box;box-shadow:0 18px 40px -20px #000a}
+fieldset{border:0;padding:0;margin:0 0 1.25rem;display:flex;flex-direction:row-reverse;justify-content:center}
+legend{font-weight:600;width:100%;text-align:center}
+fieldset input{position:absolute;opacity:0}
+fieldset label{font-size:3rem;padding:0 .15rem;color:var(--line);cursor:pointer}
+fieldset input:checked~label,fieldset label:hover,fieldset label:hover~label{color:var(--star)}
+fieldset input:focus-visible+label{outline:2px solid var(--blue)}
+.f{display:block;font-weight:600;margin-bottom:1rem}
+input[type=text],textarea{display:block;width:100%;border:0;border-bottom:2px solid var(--line);border-radius:0;padding:.3rem 0;background:transparent;color:var(--ink);font:1.5rem/2rem Caveat,cursive}
+textarea{border:0;resize:vertical;background:repeating-linear-gradient(transparent 0 calc(2rem - 1px),var(--line) 0 2rem);background-attachment:local}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:4px}
+button{width:100%;padding:.9rem;border:0;border-radius:999px;background:var(--blue);color:var(--on);font:600 1.05rem "Golos Text",system-ui,sans-serif;cursor:pointer}
+#msg{min-height:1.5em;margin:.5rem 0 0;text-align:center;color:var(--mute)}
+ul{list-style:none;padding:0;display:grid;gap:1rem}
+li{background:var(--paper);padding:1rem 1.25rem;border-left:6px solid var(--blue);border-radius:4px}
+li:nth-child(even){border-color:var(--red)}
+li p{margin:.3rem 0 0;font:1.45rem/1.4 Caveat,cursive;white-space:pre-wrap;overflow-wrap:anywhere}
+.s{color:var(--star)}
+#empty{color:var(--mute)}
+.mark{display:flex;justify-content:center;align-items:center;margin-bottom:1rem}
+.post{display:grid;place-content:center;width:6rem;height:6rem;border:3px double var(--blue);border-radius:50%;color:var(--blue);font-size:.75rem;font-weight:600;text-align:center;transform:rotate(-14deg)}
+.stamp{display:grid;place-content:center;width:4.5rem;height:5.5rem;margin-left:-.5rem;background:var(--red);color:var(--paper);font-size:2.4rem;border:4px dotted var(--paper);outline:4px solid var(--paper);transform:rotate(7deg)}
+h1{margin-bottom:.25rem}
+.sub{text-align:center;color:var(--mute);margin:0 0 1.5rem}
+#count{text-align:right;font-size:.85rem;color:var(--mute);margin:-.5rem 0 1rem}
+#avg{font-weight:600}
+time{display:block;font-size:.8rem;color:var(--mute)}
+#word{text-align:center;margin:-1rem 0 1rem;color:var(--mute);font:700 1.5rem Caveat,cursive}
+#chips{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:1rem}
+#chips button{width:auto;padding:.35rem .8rem;background:transparent;color:var(--blue);border:1px dashed var(--blue);font-size:.85rem}
+#bars div{display:flex;align-items:center;gap:.6rem;font-size:.85rem;margin-bottom:.25rem}
+#bars meter{flex:1;height:.9rem}
+#lang{display:flex;justify-content:flex-end;gap:.4rem;margin-bottom:1rem}
+#lang button{width:auto;padding:.35rem .8rem;background:var(--paper);color:var(--ink);font-size:.85rem}
+#lang button[aria-pressed=true]{background:var(--blue);color:var(--on)}
+#map{color:var(--ink);font-weight:600}
+.post{white-space:pre-line}
+html[lang=az] body,html[lang=az] body *{font-family:"Noto Sans",system-ui,sans-serif}
+html::before{content:"";position:fixed;left:0;top:38vh;width:min(28vw,11rem);aspect-ratio:1;z-index:-1;pointer-events:none;opacity:.75;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath fill='none' stroke='%237a4a25' stroke-width='7' stroke-linecap='round' d='M0 160Q80 145 185 158'/%3E%3Cpath fill='%23a8232a' d='M70 120L8 185 30 188 90 138Z'/%3E%3Cellipse fill='%23c9313a' cx='100' cy='105' rx='48' ry='34' transform='rotate(-30 100 105)'/%3E%3Cpath fill='%23c9313a' d='M105 75Q108 45 120 38L122 12 150 45Q165 60 158 82Z'/%3E%3Cpath fill='%23a8232a' d='M68 112Q95 78 125 100Q105 135 68 125Z'/%3E%3Cpath fill='%23222' d='M140 58L162 68 150 88 136 74Z'/%3E%3Cpath fill='%23f08a24' d='M156 62L185 76 157 82Z'/%3E%3Ccircle fill='%23fff' cx='143' cy='62' r='4'/%3E%3Cpath stroke='%23222' stroke-width='4' d='M95 134v18M115 128v25'/%3E%3C/svg%3E") center/contain no-repeat}
+</style>
+</head>
+<body>
+<main>
+<nav id="lang"><button type="button" data-l="ru">RU</button><button type="button" data-l="en">EN</button><button type="button" data-l="az">AZ</button></nav>
+<div class="mark" aria-hidden="true"><span class="post">ПОЧТА<br>ОТЗЫВОВ</span><span class="stamp">✉</span></div>
+<h1>Ohio inn</h1>
+<p class="sub">Напишите нам, как прошло ваше пребывание в отеле</p>
+<p class="sub"><a id="map" href="https://maps.app.goo.gl/nqbhCBRSZo5Qhp316" target="_blank" rel="noopener"></a></p>
+<form id="form">
+<fieldset><legend>Ваша оценка</legend></fieldset>
+<p id="word">Нажмите на звезду</p>
+<div id="chips"><button type="button">Всё понравилось</button><button type="button">Быстро и удобно</button><button type="button">Вежливое общение</button><button type="button">Есть что улучшить</button><button type="button">Еда очень вкусная</button><button type="button">Отличный сервис</button></div>
+<label class="f">Имя<input type="text" id="name" maxlength="60" placeholder="Можно не заполнять"></label>
+<label class="f">Отзыв<textarea id="text" rows="4" maxlength="1000" required></textarea></label>
+<div id="count">0 / 1000</div>
+<button>Отправить отзыв</button>
+<p id="msg" role="status"></p>
+</form>
+<h2>Отзывы</h2>
+<p id="avg"></p>
+<div id="bars"></div>
+<p id="empty">Пока отзывов нет. Напишите первый.</p>
+<ul id="list"></ul>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fs=document.querySelector('fieldset');
+for(let i=5;i>0;i--)fs.insertAdjacentHTML('beforeend',`<input type="radio" name="r" id="r${i}" value="${i}" required><label for="r${i}" aria-label="${i} из 5">★</label>`);
+// Вставьте сюда адрес вашей базы Firebase Realtime Database
+const DB='https://ohio-rating-default-rtdb.europe-west1.firebasedatabase.app/';
+let items=[];
+if(!DB)try{const s=JSON.parse(localStorage.getItem('reviews'));if(Array.isArray(s))items=s}catch(e){}
+function render(){
+  $('empty').hidden=items.length>0;
+  $('avg').textContent=items.length?'★ '+(items.reduce((a,r)=>a+r.stars,0)/items.length).toFixed(1).replace('.',lang==='en'?'.':',')+T().of+'. '+T().total+items.length:'';
+  $('bars').innerHTML=items.length?[5,4,3,2,1].map(n=>{const c=items.filter(r=>r.stars===n).length;return `<div>${n} ★<meter max="${items.length}" value="${c}"></meter>${c}</div>`}).join(''):'';
+  $('list').replaceChildren(...items.map(r=>{
+    const li=document.createElement('li'),b=document.createElement('strong'),s=document.createElement('span'),p=document.createElement('p');
+    b.textContent=r.name+' ';s.className='s';s.textContent='★'.repeat(r.stars);p.textContent=r.text;
+    li.append(b,s,p);if(r.date){const t=document.createElement('time');t.textContent=r.date;li.append(t)}return li;
+  }));
+}
+async function load(){
+  if(!DB)return;
+  try{
+    const res=await fetch(DB.replace(/\/$/,'')+'/reviews.json',{cache:'no-store'});
+    if(!res.ok)throw new Error();
+    const data=await res.json()||{};
+    items=Object.keys(data).sort().reverse().map(k=>data[k]);render();
+  }catch(x){$('msg').textContent=T().loadfail}
+}
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const form=e.target,btn=form.querySelector('button:not([type])'),text=$('text').value.trim(),stars=+new FormData(form).get('r');
+  if(!text){$('msg').textContent=T().need;return}
+  const review={name:$('name').value.trim()||T().guest,stars,text,date:new Date().toLocaleDateString(T().loc,{day:'numeric',month:'long',year:'numeric'})};
+  let m=T().ok;
+  if(DB){
+    btn.disabled=true;$('msg').textContent=T().wait;
+    try{
+      const res=await fetch(DB.replace(/\/$/,'')+'/reviews.json',{method:'POST',body:JSON.stringify(review)});
+      if(!res.ok)throw new Error();
+    }catch(x){$('msg').textContent=T().fail;btn.disabled=false;return}
+    btn.disabled=false;items.unshift(review);
+  }else{
+    items.unshift(review);
+    try{localStorage.setItem('reviews',JSON.stringify(items))}catch(x){m=T().nosave}
+  }
+  form.reset();count();$('msg').textContent=m;render();
+});
+const count=()=>$('count').textContent=$('text').value.length+' / 1000';
+$('text').addEventListener('input',count);
+$('chips').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;const t=$('text');t.value=((t.value.trim()+' ').trimStart()+e.target.textContent+'. ').slice(0,1000);count()});
+fs.addEventListener('change',word);
+$('form').addEventListener('reset',()=>$('word').textContent=T().tap);
+const L={
+ru:{copied:'Текст скопирован. Вставьте его в отзыв на Google Картах. ',manual:'Скопируйте свой текст и вставьте на Google Картах. ',open:'Открыть карту',loc:'ru-RU',loadfail:'Не удалось загрузить отзывы. Обновите страницу.',file:'Сайт открыт как файл. Загрузите его на хостинг.',act:'Форма не активирована: откройте письмо от FormSubmit и нажмите кнопку активации.',mail:'Отправить через почту',title:'Отзывы об отеле Ohio inn',post:'ПОЧТА\nОТЗЫВОВ',sub:'Напишите нам, как прошло ваше пребывание в отеле',map:'📍 Мы на карте',rate:'Ваша оценка',tap:'Нажмите на звезду',words:['Очень плохо','Плохо','Нормально','Хорошо','Отлично!'],chips:['Всё понравилось','Быстро и удобно','Вежливое общение','Есть что улучшить','Еда очень вкусная','Отличный сервис'],name:'Имя',ph:'Можно не заполнять',text:'Отзыв',send:'Отправить отзыв',head:'Отзывы',empty:'Пока отзывов нет. Напишите первый.',guest:'Гость',of:' из 5',total:'Всего отзывов: ',need:'Напишите текст отзыва.',wait:'Отправляем…',ok:'Отзыв отправлен. Спасибо!',fail:'Не удалось отправить. Попробуйте ещё раз.',nosave:'Отзыв показан ниже, но браузер не смог его сохранить.'},
+en:{copied:'Text copied. Paste it into your Google Maps review. ',manual:'Copy your text and paste it on Google Maps. ',open:'Open the map',loc:'en-GB',loadfail:'Could not load reviews. Refresh the page.',file:'This page is opened as a file. Upload it to a web host.',act:'The form is not activated yet. The hotel needs to confirm it by email.',mail:'Send by email instead',title:'Ohio inn hotel reviews',post:'REVIEW\nPOST',sub:'Tell us about your stay at our hotel',map:'📍 Find us on the map',rate:'Your rating',tap:'Tap a star',words:['Very bad','Bad','Okay','Good','Excellent!'],chips:['I liked everything','Quick and easy','Polite staff','Could be better','The food is delicious','Excellent service'],name:'Name',ph:'Optional',text:'Review',send:'Send review',head:'Reviews',empty:'No reviews yet. Write the first one.',guest:'Guest',of:' out of 5',total:'Total reviews: ',need:'Please write your review.',wait:'Sending…',ok:'Review sent. Thank you!',fail:'Could not send. Please try again.',nosave:'Your review is shown below, but the browser could not save it.'},
+az:{copied:'Mətn kopyalandı. Onu Google Xəritədəki rəyə yapışdırın. ',manual:'Mətni kopyalayıb Google Xəritədə yapışdırın. ',open:'Xəritəni aç',loc:'az-AZ',loadfail:'Rəyləri yükləmək alınmadı. Səhifəni yeniləyin.',file:'Səhifə fayl kimi açılıb. Onu hostinqə yükləyin.',act:'Forma hələ aktivləşdirilməyib. E-poçtla təsdiqlənməlidir.',mail:'E-poçtla göndər',title:'Ohio inn oteli haqqında rəylər',post:'RƏY\nPOÇTU',sub:'Oteldə qalmağınız necə keçdi, bizə yazın',map:'📍 Xəritədə biz',rate:'Qiymətiniz',tap:'Ulduza toxunun',words:['Çox pis','Pis','Normal','Yaxşı','Əla!'],chips:['Hər şey xoşuma gəldi','Sürətli və rahat','Nəzakətli rəftar','Yaxşılaşdırmalı cəhətlər var','Yemək çox dadlıdır','Xidmət əladır'],name:'Ad',ph:'Doldurmaya bilərsiniz',text:'Rəy',send:'Rəyi göndər',head:'Rəylər',empty:'Hələ rəy yoxdur. İlk rəyi siz yazın.',guest:'Qonaq',of:' / 5',total:'Rəylərin sayı: ',need:'Rəyinizi yazın.',wait:'Göndərilir…',ok:'Rəy göndərildi. Təşəkkür edirik!',fail:'Göndərmək alınmadı. Yenidən cəhd edin.',nosave:'Rəy aşağıda göstərilir, amma brauzer onu saxlaya bilmədi.'}};
+let lang='ru';
+try{const v=localStorage.getItem('lang');if(L[v])lang=v}catch(e){}
+const q=s=>document.querySelector(s),T=()=>L[lang];
+function word(){const c=q('input[name=r]:checked');$('word').textContent=c?T().words[c.value-1]:T().tap}
+function apply(){
+  const t=T(),f=document.querySelectorAll('.f');
+  document.documentElement.lang=lang;document.title=t.title;
+  q('.post').textContent=t.post;q('.sub').textContent=t.sub;q('#map').textContent=t.map;q('legend').textContent=t.rate;
+  document.querySelectorAll('#chips button').forEach((b,i)=>b.textContent=t.chips[i]);
+  document.querySelectorAll('fieldset label').forEach(l=>l.setAttribute('aria-label',l.htmlFor.slice(1)+t.of));
+  f[0].firstChild.textContent=t.name;f[1].firstChild.textContent=t.text;$('name').placeholder=t.ph;
+  q('button:not([type])').textContent=t.send;q('h2').textContent=t.head;$('empty').textContent=t.empty;$('msg').textContent='';
+  document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+  word();render();
+}
+$('lang').addEventListener('click',e=>{const l=e.target.dataset.l;if(!l)return;lang=l;try{localStorage.setItem('lang',l)}catch(x){}apply()});
+apply();
+load();
+</script>
+</body>
+</html>
